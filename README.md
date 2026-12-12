@@ -1,42 +1,54 @@
-<div align="center">
+# 👋 欢迎来到 WorldPeace2026 的开源项目仓库
 
-# Hi there, welcome to WorldPeace2026 👋
-
-**C# / .NET Industrial Software · STM32 Embedded Firmware · Industrial Protocols & Automation Tooling**
-
-[![C#](https://img.shields.io/badge/C%23-.NET%208%20%7C%20WPF%20%7C%20WinForms-512BD4?style=flat-square&logo=dotnet&logoColor=white)](https://github.com/WorldPeace2026)
-[![Embedded C](https://img.shields.io/badge/Embedded%20C-STM32F1%20%7C%20STM32F4-00599C?style=flat-square&logo=c&logoColor=white)](https://github.com/WorldPeace2026)
-[![Python](https://img.shields.io/badge/Python-PyQt5%20%7C%20Automation-3776AB?style=flat-square&logo=python&logoColor=white)](https://github.com/WorldPeace2026)
-[![Database](https://img.shields.io/badge/Database-SQLite%20%7C%20MySQL%20%7C%20EF%20Core-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://github.com/WorldPeace2026)
-[![Protocols](https://img.shields.io/badge/Protocols-Modbus--RTU%20%7C%20TCP%20TLV%20%7C%20Xmodem--CRC-0A66C2?style=flat-square)](https://github.com/WorldPeace2026)
-
-</div>
+这里整理了我自己独立动手写的 **9 个软硬件与工具项目**。不堆晦涩术语、不讲空话套话，下面按 **三大类别** 做好了分类导览，方便你 30 秒内找到感兴趣的内容，看明白 **每个项目实现了什么功能、我在里面做了什么、解决了什么具体麻烦**。
 
 ---
 
-### 🔧 技术方向 (Focus Areas)
+## 🧭 按方向快速导览（你想看哪块内容？）
 
-- **🖥️ 工业上位机与设备运维软件**：使用 `C# / .NET 8`、`WPF (Prism / DevExpress)`、`WinForms`、`ASP.NET Core` 与 `EF Core / SQLite` 构建实时数据采集、多协议适配器（Adapter 架构）与远程 OTA 升级回滚系统。
-- **🔌 STM32 嵌入式固件与硬件协同**：`ARM Cortex-M3/M4` 寄存器级、标准库与 HAL 库开发；双区 `IAP/OTA Bootloader`、`DMA + 空闲中断`、`TIM 触发 ADC 同步采样 + 片上 FFT`、原理图/PCB 设计与板级总线时序（`SPI / I2C / UART / Modbus`）联调。
-- **🧪 协议验证与自动化工程工具**：结合 `Wireshark` 帧级抓包、`C#` 与 `Python` 编写仿真测试桩、自定义二进制防粘包通信组件与自动化数据校验工具。
-
----
-
-### 📦 精选开源项目 (Featured Repositories)
-
-| 项目仓库 | 技术栈 | 核心实现亮点 |
-| :--- | :--- | :--- |
-| **[STM32-Register-PWM-FFT](https://github.com/WorldPeace2026/STM32-Register-PWM-FFT)** | `Embedded C` · `STM32F103` · `DMA` · `DSP/FFT` | **纯寄存器级固件（零 HAL 依赖）**：`TIM2` 多阶 PWM 发生、`TIM3` 双通道输入捕获测频测占空比、`TIM4 TRGO` 硬件触发 `ADC1 + DMA` 5120Hz 同步采样、256 点基-2 蝶形 FFT 频谱运算与 `VOFA+` 实时波形输出 |
-| **[STM32-CSharp-Modbus-RTU](https://github.com/WorldPeace2026/STM32-CSharp-Modbus-RTU)** | `C# WinForms` · `STM32 HAL` · `Modbus-RTU` · `Proteus` | **工业主从通信全栈联调**：包含 C# 串口主站（查表法 `CRC-16`、帧静默超时定界、`0x03/0x06` 报文编解码）与 STM32 从站（`ADC` 电压 `IEEE-754` 双寄存器映射、按键采集与保持寄存器读写） |
-| **[TLV-TcpCLient](https://github.com/WorldPeace2026/TLV-TcpCLient)** | `C#` · `TCP Socket` · `Custom TLV` | **自定义二进制帧协议客户端**：采用 `1B Type + 4B Length + Payload` 解决 TCP 粘包与半包问题，内置 `3s` 周期 `0x99` 心跳保活与文件流自动落盘 |
-| **[Socket1_Server_Base_demo_Begin_Program](https://github.com/WorldPeace2026/Socket1_Server_Base_demo_Begin_Program)** | `C#` · `TCP Server` · `Session Pool` | **多客户端并发会话与死链回收服务端**：配合 `TLV-TcpCLient` 使用，支持多会话字典路由、定向消息/文件下发及后台 `Reaper Timer` 超时死链自动清理 |
-| **[QQSimulation](https://github.com/WorldPeace2026/QQSimulation)** | `C# WinForms` · `SunnyUI` · `MySQL` · `ADO.NET` | **事件驱动 C/S 即时通讯系统**：5 字节定长包头防粘包通信、委托事件解耦底层 Socket 与自适应聊天 UI、封装 `MySqlParameter` 参数化 SQL 数据访问层与 `SHA-256` 密码摘要鉴权 |
+- 🖥️ **想看 C# 上位机 / 桌面界面 / 数据库开发** 👉 推荐先看 **[STM32-CSharp-Modbus-RTU](https://github.com/WorldPeace2026/STM32-CSharp-Modbus-RTU)**、**[QQSimulation](https://github.com/WorldPeace2026/QQSimulation)**
+- 🔌 **想看 STM32 单片机底层 / 固件升级 / 硬件画板** 👉 推荐先看 **[STM32-W25Q64-OTA-Bootloader](https://github.com/WorldPeace2026/STM32-W25Q64-OTA-Bootloader)**、**[STM32-Register-PWM-FFT](https://github.com/WorldPeace2026/STM32-Register-PWM-FFT)**、**[MCU-Waveform-Meter-Hardware](https://github.com/WorldPeace2026/MCU-Waveform-Meter-Hardware)**
+- 📡 **想看网络协议防粘包 / 进程通信 / 实用小工具** 👉 推荐先看 **[TLV-TcpCLient](https://github.com/WorldPeace2026/TLV-TcpCLient)** + **[配套服务端](https://github.com/WorldPeace2026/Socket1_Server_Base_demo_Begin_Program)**、**[ASS-Danmaku-Density-Player](https://github.com/WorldPeace2026/ASS-Danmaku-Density-Player)**
 
 ---
 
-### 🛠️ 技术栈概览 (Tech Stack)
+## 📂 一、嵌入式固件与硬件电路（4 个项目）
 
-- **Languages**: `C#` (`.NET Framework` / `.NET 8`), `C` (Embedded C99), `Python`, `SQL`, `PowerShell`
-- **Desktop & Backend**: `WPF (Prism MVVM)`, `WinForms (SunnyUI / DevExpress)`, `ASP.NET Core WebAPI`, `EF Core`, `ADO.NET`
-- **Embedded & Hardware**: `STM32F103 / STM32F407`, `Keil MDK-ARM`, `STM32CubeMX`, `EDA / PCB`, `Proteus`, `VOFA+`, `FATFS`
-- **Networking & Testing**: `TCP/IP Socket`, `HTTP RESTful`, `Modbus-RTU`, `Xmodem-CRC16`, `Wireshark`
+> 这一类主要是围绕单片机（STM32 / 51）、外挂存储芯片、电路板设计（Altium / 立创 EDA）和 FPGA 数字电路做的软硬件项目。
+
+| 项目仓库 | 这个项目实现了什么功能 | 我的角色与解决的关键问题 | 主要技术 |
+| :--- | :--- | :--- | :--- |
+| **[STM32-W25Q64-OTA-Bootloader](https://github.com/WorldPeace2026/STM32-W25Q64-OTA-Bootloader)** | 单片机开机升级引导程序：不用插烧录器，连串口就能传新程序，还能在外部闪存里存 9 个版本随时切换 | **独立开发**：复用外部闪存末尾空间存升级记录（省掉一颗外挂存储芯片）；加入分包校验与跳转前内存合法性检查，防止传错包导致机器变砖 | `C` · `STM32F103` · `SPI Flash` · `串口 DMA` |
+| **[STM32-Register-PWM-FFT](https://github.com/WorldPeace2026/STM32-Register-PWM-FFT)** | 在单块 STM32 上同时发出阶梯波、测量波形频率与占空比，并实时算出频谱发给电脑画图 | **独立开发**：全程不调官方 HAL 封装库，直接翻芯片手册配底层寄存器；用定时器硬件触发采样和 DMA 自动搬数，不占 CPU 就能稳定跑完 256 点频谱计算 | `纯寄存器 C` · `STM32F103` · `ADC+DMA` · `FFT` |
+| **[MCU-Waveform-Meter-Hardware](https://github.com/WorldPeace2026/MCU-Waveform-Meter-Hardware)** | 测量外部输入电压波形的峰峰值、平均值、有效值和波形因数并显示在屏幕上 | **独立完成软硬件**：在没有浮点单元的低配单片机上用“整数放大法”算准小数且不卡顿；同时画好了 Altium 与立创两套原理图/PCB、BOM 清单和仿真电路 | `单片机 C` · `Altium` · `立创 EDA` · `Proteus` |
+| **[FPGA-VHDL-Sync-Stack](https://github.com/WorldPeace2026/FPGA-VHDL-Sync-Stack)** | 在 FPGA 芯片里用纯数字电路搭出来的 32 层×8 位高速“后进先出”硬件数据栈 | **独立设计**：用硬件栈指针实时生成空栈和满栈保护信号，栈满自动锁死写入、栈空自动拦截读取，防止数据写爆溢出 | `VHDL` · `Quartus II` · `数字逻辑电路` |
+
+---
+
+## 📂 二、工业协议与网络底层通信（3 个项目）
+
+> 这一类专注于解决“两台设备连上线以后，怎么保证发过去的数据不错位、不粘包、断了网能自动发现并清理”。
+
+| 项目仓库 | 这个项目实现了什么功能 | 我的角色与解决的关键问题 | 主要技术 |
+| :--- | :--- | :--- | :--- |
+| **[STM32-CSharp-Modbus-RTU](https://github.com/WorldPeace2026/STM32-CSharp-Modbus-RTU)** | 电脑端 C# 监控上位机 + 单片机采集端全套串口通信：电脑上直接读取单片机的实时电压和按键状态，也能远程改参数 | **独立完成上下位机**：电脑端用查表法快速算校验码并按帧间静默时间切分完整报文；单片机端把采集到的小数电压拆成两个寄存器传给电脑无损还原 | `C# WinForms` · `STM32` · `Modbus-RTU` · `Proteus` |
+| **[TLV-TcpCLient](https://github.com/WorldPeace2026/TLV-TcpCLient)** | 支持高频发文字、收文件且自带心跳保活的 C# 网络通信客户端 | **独立开发**：自己定了“1字节类型 + 4字节长度 + 内容”的打包规则，在接收区按长度循环切包，彻底解决了连续发消息粘成一团或大文件被截成两半的问题 | `C# WinForms` · `TCP Socket` · `自定义协议` |
+| **[Socket1_Server_Base_demo_Begin_Program](https://github.com/WorldPeace2026/Socket1_Server_Base_demo_Begin_Program)** | 配套的多客户端管理服务端：同时接多台客户端、定向发消息和下发文件 | **独立开发**：维护在线客户端列表，并在后台加了定时巡检器——客户端一旦拔网线或强退超过时间没发心跳，服务端就自动清理掉死连接释放资源 | `C# WinForms` · `多线程 TCP 服务端` · `死链清理` |
+
+---
+
+## 📂 三、桌面软件与日常效率工具（2 个项目）
+
+> 这一类是带完整图形界面的桌面端软件和解决自己日常痛点的小工具。
+
+| 项目仓库 | 这个项目实现了什么功能 | 我的角色与解决的关键问题 | 主要技术 |
+| :--- | :--- | :--- | :--- |
+| **[QQSimulation](https://github.com/WorldPeace2026/QQSimulation)** | 带注册登录、好友列表加载和自适应输入框的桌面聊天软件（含客户端和服务端） | **独立开发**：把数据库查询全部封装成参数化防注入写法并对密码做哈希加密；用事件通知把后台收消息线程和界面窗口隔开，避免收发消息卡死界面 | `C# WinForms` · `SunnyUI` · `MySQL` · `TCP` |
+| **[ASS-Danmaku-Density-Player](https://github.com/WorldPeace2026/ASS-Danmaku-Density-Player)** | 看本地视频配 `.ass` 弹幕太密挡画面时，边看边拖滑条就能当场把弹幕变稀的播放器工具 | **独立开发**：按“同一时刻屏幕上最多允许几条”智能抽稀（弹幕少的地方不误删）；通过进程管道直接通知 `mpv` 播放器实时刷新字幕，不用关掉重开视频 | `Python` · `Tkinter` · `MPV 进程通信` |
+
+---
+
+## 🛠️ 平时常用的开发工具
+
+- **编程语言**：`C#`（WinForms / WPF / .NET）、`C`（STM32 嵌入式）、`Python`、`SQL`
+- **硬件与调试**：`Keil MDK`、`STM32CubeMX`、`立创 EDA`、`Altium Designer`、`Proteus`、`Quartus II`、`VOFA+`、`Wireshark`
